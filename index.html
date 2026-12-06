@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1" name="viewport"/>
+  <meta content="#070b13" name="theme-color"/>
+  <meta content="CyberAlfa Media Hub — cybersecurity learning, tutorials, research demonstrations and responsible technical media." name="description"/>
+  <title>
+   CyberAlfa Media Hub
+  </title>
+ <style>
+
+/* ======================================================
+   main.css — embedded styles for index.html
+   ====================================================== */
+/* Shared site foundation and public homepage styles. */
+
+:root {
+  color-scheme: dark;
+  --bg: #070b13;
+  --panel: #0d1522;
+  --panel2: #111d2c;
+  --text: #edf5ff;
+  --muted: #94a6bd;
+  --line: rgba(164,190,225,.15);
+  --cyan: #5be3df;
+  --blue: #6194ff;
+  --purple: #ad7aff;
+  --green: #60e1a9;
+  --red: #ff7b84;
+  --amber: #ffc96b;
+  --radius: 18px;
+  --shadow: 0 22px 70px rgba(0,0,0,.32);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: radial-gradient(ellipse at 12% 0%,rgba(31,100,132,.16),transparent 36%),radial-gradient(ellipse at 92% 60%,rgba(111,61,153,.12),transparent 36%),var(--bg);
+  color: var(--text);
+  font-family: Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  line-height: 1.55;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,input,textarea,select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.container {
+  width: min(1180px,calc(100% - 40px));
+  margin-inline: auto;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.eyebrow {
+  color: var(--cyan);
+  font-size: 11px;
+  font-weight: 850;
+  letter-spacing: .19em;
+  text-transform: uppercase;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  font-weight: 900;
+  letter-spacing: .025em;
+}
+
+.brand-mark {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg,var(--cyan),var(--blue) 58%,var(--purple));
+  color: #07111d;
+  font-weight: 950;
+  box-shadow: 0 8px 26px #54dedf25;
+}
+
+.brand small {
+  color: var(--cyan);
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: rgba(7,11,19,.84);
+  backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--line);
+}
+
+.nav {
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  color: #b8c8dc;
+  font-size: 13px;
+}
+
+.nav-links a:hover {
+  color: var(--cyan);
+}
+
+.nav-actions {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+}
+
+.btn {
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  padding: 10px 15px;
+  background: #101b2a;
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: .18s;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+  border-color: #5be3df70;
+}
+
+.btn-primary {
+  border: 0;
+  color: #07111c;
+  background: linear-gradient(100deg,var(--cyan),#8ab8ff 62%,#bd91ff);
+  box-shadow: 0 10px 26px #579edb22;
+}
+
+.btn-danger {
+  border-color: #ff7b8440;
+  color: #ffb2b8;
+  background: #391b26;
+}
+
+.btn-quiet {
+  background: transparent;
+}
+
+.btn-small {
+  padding: 7px 10px;
+  font-size: 11px;
+}
+
+.avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(130deg,#1a6672,#47316f);
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.hero {
+  padding: 78px 0 58px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.08fr .92fr;
+  align-items: center;
+  gap: 48px;
+}
+
+.hero h1 {
+  font-size: clamp(38px,5.4vw,66px);
+  line-height: 1.02;
+  letter-spacing: -.055em;
+  margin: 15px 0 20px;
+  max-width: 710px;
+}
+
+.gradient-text {
+  background: linear-gradient(90deg,var(--cyan),#a6b9ff 58%,#c8a5ff);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.hero p {
+  color: #a9b9ce;
+  max-width: 620px;
+  font-size: 15px;
+  line-height: 1.85;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 11px;
+  flex-wrap: wrap;
+  margin-top: 27px;
+}
+
+.hero-panel {
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  padding: 23px;
+  background: linear-gradient(145deg,#122337ed,#171a31e8);
+  box-shadow: var(--shadow);
+  position: relative;
+}
+
+.hero-panel:before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: 24px;
+  background: linear-gradient(120deg,#5be3df30,transparent 35%,#ad7aff24);
+  pointer-events: none;
+}
+
+.terminal-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 15px;
+  margin-bottom: 18px;
+  font: 11px ui-monospace,monospace;
+  color: #9db2c9;
+}
+
+.terminal-dots {
+  display: flex;
+  gap: 5px;
+}
+
+.terminal-dots i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #5be3df;
+}
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.stat {
+  padding: 15px;
+  border-radius: 14px;
+  background: #07111dbb;
+  border: 1px solid var(--line);
+}
+
+.stat strong {
+  display: block;
+  font-size: 25px;
+  letter-spacing: -.04em;
+}
+
+.stat span {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.panel-line {
+  margin-top: 16px;
+  padding: 13px;
+  border-radius: 12px;
+  border: 1px solid #5be3df26;
+  background: #0a1c28;
+  color: #9fe5df;
+  font: 11px ui-monospace,monospace;
+}
+
+.section {
+  padding: 48px 0;
+}
+
+.section-head {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 22px;
+}
+
+.section-head h2 {
+  font-size: clamp(25px,3vw,36px);
+  letter-spacing: -.04em;
+  margin: 7px 0;
+}
+
+.section-head p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.filters {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.filter {
+  border: 1px solid var(--line);
+  background: #0c1522;
+  color: #aebed1;
+  border-radius: 999px;
+  padding: 8px 13px;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.filter.active,.filter:hover {
+  color: var(--cyan);
+  border-color: #5be3df66;
+  background: #0c242d;
+}
+
+.searchbox {
+  width: min(310px,100%);
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: #091321;
+  color: var(--text);
+  padding: 11px 13px;
+  outline: none;
+}
+
+.searchbox:focus,input:focus,textarea:focus,select:focus {
+  border-color: #5be3df8c !important;
+  box-shadow: 0 0 0 3px #5be3df13;
+}
+
+.media-grid {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 17px;
+}
+
+.media-card {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 17px;
+  background: linear-gradient(145deg,#111c2b,#0b121e);
+  transition: .2s;
+  min-width: 0;
+}
+
+.media-card:hover {
+  transform: translateY(-4px);
+  border-color: #5be3df5a;
+  box-shadow: 0 15px 34px #0004;
+}
+
+.media-thumb {
+  height: 185px;
+  position: relative;
+  background: radial-gradient(circle at 70% 30%,#254a63,#121c32 55%,#0a101b);
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+}
+
+.media-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.media-thumb .thumb-mark {
+  font-size: 54px;
+  color: #7ce6e1;
+  text-shadow: 0 0 35px #5be3df77;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  padding: 4px 8px;
+  font-size: 10px;
+  font-weight: 800;
+  color: #b7c8dc;
+  background: #101a29;
+}
+
+.thumb-pill {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: #07111ddd;
+  color: var(--cyan);
+}
+
+.media-body {
+  padding: 16px;
+}
+
+.media-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  color: #8fa3bb;
+  font-size: 10px;
+}
+
+.media-body h3 {
+  font-size: 16px;
+  line-height: 1.35;
+  margin: 10px 0 8px;
+}
+
+.media-body p {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.65;
+  margin: 0;
+  min-height: 40px;
+}
+
+.media-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 17px;
+  padding-top: 13px;
+  border-top: 1px solid var(--line);
+  font-size: 11px;
+  color: #98abc2;
+}
+
+.text-link {
+  color: var(--cyan);
+  font-weight: 850;
+}
+
+.empty {
+  display: none;
+  padding: 30px;
+  border: 1px dashed var(--line);
+  border-radius: 15px;
+  text-align: center;
+  color: var(--muted);
+}
+
+.topic-grid {
+  display: grid;
+  grid-template-columns: repeat(5,1fr);
+  gap: 12px;
+}
+
+.topic-card {
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  background: #0d1724;
+  padding: 18px;
+  display: grid;
+  gap: 8px;
+}
+
+.topic-icon {
+  width: 37px;
+  height: 37px;
+  border-radius: 11px;
+  display: grid;
+  place-items: center;
+  color: var(--cyan);
+  background: #12303a;
+  font-weight: 900;
+}
+
+.topic-card strong {
+  font-size: 13px;
+}
+
+.topic-card span {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.community {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 25px;
+  padding: 28px;
+  border: 1px solid #5be3df31;
+  border-radius: 20px;
+  background: linear-gradient(110deg,#112837,#17172c);
+}
+
+.community h2 {
+  margin: 6px 0;
+  font-size: 25px;
+}
+
+.community p {
+  margin: 0;
+  color: #a9bacd;
+  font-size: 12px;
+}
+
+.footer {
+  border-top: 1px solid var(--line);
+  padding: 26px 0;
+  color: #8092a9;
+  font-size: 11px;
+  margin-top: 35px;
+}
+
+.footer-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.footer-links {
+  display: flex;
+  gap: 17px;
+}
+
+.footer a:hover {
+  color: var(--cyan);
+}
+
+/* ======================================================
+   responsive.css — embedded styles for index.html
+   ====================================================== */
+/* Responsive layout rules shared by all pages. */
+
+@media (max-width:900px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+  }
+  .hero-panel {
+    max-width: 600px;
+  }
+  .media-grid {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+  .topic-grid {
+    grid-template-columns: repeat(3,1fr);
+  }
+  .admin-layout {
+    grid-template-columns: 190px 1fr;
+  }
+  .admin-grid {
+    grid-template-columns: repeat(2,1fr);
+  }
+  .watch-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width:650px) {
+  .container {
+    width: min(100% - 28px,1180px);
+  }
+  .nav {
+    height: 63px;
+  }
+  .nav-links {
+    display: none;
+  }
+  .hero {
+    padding: 53px 0 35px;
+  }
+  .media-grid {
+    grid-template-columns: 1fr;
+  }
+  .media-thumb {
+    height: 205px;
+  }
+  .topic-grid {
+    grid-template-columns: repeat(2,1fr);
+  }
+  .section {
+    padding: 34px 0;
+  }
+  .section-head {
+    align-items: start;
+    flex-direction: column;
+  }
+  .community {
+    align-items: start;
+    flex-direction: column;
+  }
+  .auth-wrap {
+    padding: 10px;
+  }
+  .auth-shell {
+    grid-template-columns: 1fr;
+  }
+  .auth-brand {
+    min-height: 0;
+    padding: 27px;
+  }
+  .auth-brand h1 {
+    font-size: 31px;
+  }
+  .auth-feature {
+    grid-template-columns: 1fr 1fr;
+    display: grid;
+  }
+  .auth-form-side {
+    padding: 27px;
+  }
+  .admin-layout {
+    grid-template-columns: 1fr;
+  }
+  .admin-side {
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+    padding: 10px;
+  }
+  .admin-side .eyebrow {
+    display: none;
+  }
+  .side-nav {
+    display: flex;
+    overflow: auto;
+  }
+  .side-nav button {
+    white-space: nowrap;
+    width: auto;
+  }
+  .admin-main {
+    padding: 18px 13px;
+  }
+  .admin-title {
+    flex-direction: column;
+  }
+  .admin-form-grid {
+    grid-template-columns: 1fr;
+  }
+  .admin-form-grid .full {
+    grid-column: auto;
+  }
+  .admin-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .watch-layout {
+    padding: 22px 0;
+  }
+  .watch-title {
+    font-size: 23px;
+  }
+}
+
+
+/* Shared utility: hidden UI must never render visibly. */
+.hidden {
+  display: none !important;
+}
+
+/* Accessible light theme */
+html[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f2f7f4;
+  --panel: #ffffff;
+  --panel2: #eaf1ec;
+  --text: #17261e;
+  --muted: #5d7065;
+  --line: rgba(35,75,49,.17);
+  --cyan: #147e78;
+  --blue: #326fc2;
+  --purple: #8055b8;
+  --green: #347b25;
+  --red: #b42332;
+  --amber: #97620a;
+  --shadow: 0 18px 50px rgba(30,65,43,.10);
+}
+html[data-theme="light"] body { background:radial-gradient(ellipse at 12% 0%,rgba(44,150,130,.09),transparent 36%),#f2f7f4; color:var(--text); }
+html[data-theme="light"] .topbar { background:rgba(255,255,255,.91); box-shadow:0 9px 30px rgba(23,50,32,.06); }
+html[data-theme="light"] .nav-links { color:#42564a; }
+html[data-theme="light"] .hero-panel,html[data-theme="light"] .stat,html[data-theme="light"] .media-card,html[data-theme="light"] .topic-card,html[data-theme="light"] .community { background:#fff; border-color:#d7e3da; color:var(--text); box-shadow:var(--shadow); }
+html[data-theme="light"] .terminal-top { background:#edf4ef; color:#50665a; border-color:#dce7df; }
+html[data-theme="light"] .media-thumb { background:#e7efe9; }
+html[data-theme="light"] .media-body p,html[data-theme="light"] .section-head p,html[data-theme="light"] .hero p { color:#586b60; }
+html[data-theme="light"] .searchbox,html[data-theme="light"] .filter,html[data-theme="light"] .btn { color:var(--text); background:#fff; border-color:#d1ded5; }
+html[data-theme="light"] .filter.active,html[data-theme="light"] .btn-primary { background:#236f54; color:#fff; border-color:#236f54; }
+html[data-theme="light"] .footer { background:#e8f0ea; color:#52665a; border-color:#d3dfd7; }
+html[data-theme="light"] .pill { background:#e9f3ec; color:#286141; border-color:#d3e5d8; }
+html[data-theme="light"] .empty { background:#fff; color:#63766a; border-color:#d5e1d8; }
+.theme-toggle { border:1px solid var(--line); background:var(--panel); color:var(--text); border-radius:10px; padding:9px 12px; font-weight:800; font-size:11px; }
+
+</style>
+ </head>
+ <body>
+  <header class="topbar">
+   <div class="container nav">
+    <a class="brand" href="index.html">
+     <span class="brand-mark">
+      CA
+     </span>
+     <span>
+      CYBERALFA
+      <small>
+       MEDIA HUB
+      </small>
+     </span>
+    </a>
+    <nav class="nav-links">
+     <a href="#librarySection">
+      Library
+     </a>
+     <a href="#topicsSection">
+      Topics
+     </a>
+     <a href="#aboutSection">
+      About
+     </a>
+    </nav>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch color theme">☀ Light mode</button>
+   </div>
+  </header>
+  <main id="sectionsContainer">
+   <section class="hero" id="heroSection">
+    <div class="container hero-grid">
+     <div>
+      <div class="eyebrow">
+       Research · Learning · Media
+      </div>
+      <h1>
+       Explore the world of
+       <span class="gradient-text">
+        cyber knowledge.
+       </span>
+      </h1>
+      <p>
+       One organized space for cybersecurity tutorials, technical learning, research demonstrations and proof-of-concept media. Learn responsibly. Build knowledge. Share ideas.
+      </p>
+      <div class="hero-actions">
+       <a class="btn btn-primary" href="#library">
+        Explore the Library ↓
+       </a>
+      </div>
+     </div>
+     <aside class="hero-panel">
+      <div class="terminal-top">
+       <span>
+        CYBERALFA / MEDIA-HUB
+       </span>
+       <span class="terminal-dots">
+        <i>
+        </i>
+        <i>
+        </i>
+        <i>
+        </i>
+       </span>
+      </div>
+      <div class="stat-grid">
+       <div class="stat">
+        <strong id="statMedia">
+         —
+        </strong>
+        <span>
+         Published resources
+        </span>
+       </div>
+       <div class="stat">
+        <strong id="statCategories">
+         —
+        </strong>
+        <span>
+         Topics &amp; categories
+        </span>
+       </div>
+       <div class="stat">
+        <strong>
+         24/7
+        </strong>
+        <span>
+         Library access
+        </span>
+       </div>
+       <div class="stat">
+        <strong>
+         01
+        </strong>
+        <span>
+         Learning community
+        </span>
+       </div>
+      </div>
+      <div class="panel-line">
+       &gt; ACCESS: PUBLIC LIBRARY
+       <br/>
+       &gt; MEMBER FEATURES: VERIFIED ACCOUNTS
+       <br/>
+       &gt; CONTENT: RESPONSIBLE RESEARCH
+      </div>
+     </aside>
+    </div>
+   </section>
+   <section class="section" id="featuredSection">
+    <div class="container">
+     <div class="section-head">
+      <div>
+       <div class="eyebrow">
+        Curated collection
+       </div>
+       <h2>
+        Featured resources
+       </h2>
+       <p>
+        Highlights selected by the Media Hub administrator.
+       </p>
+      </div>
+     </div>
+     <div class="media-grid" id="featuredGrid">
+     </div>
+     <div class="empty" id="featuredEmpty">
+      No featured resources have been published yet.
+     </div>
+    </div>
+   </section>
+   <section class="section" id="librarySection">
+    <div class="container">
+     <div class="section-head">
+      <div>
+       <div class="eyebrow">
+        Explore the archive
+       </div>
+       <h2>
+        Media Library
+       </h2>
+       <p>
+        Browse published videos, tutorials, research POCs and learning resources.
+       </p>
+      </div>
+      <input aria-label="Search media" class="searchbox" id="searchInput" placeholder="Search titles, topics or keywords…" type="search"/>
+     </div>
+     <div class="filters" id="filters" style="margin-bottom:18px">
+      <button class="filter active" data-category="all" type="button">
+       All
+      </button>
+     </div>
+     <div class="media-grid" id="mediaGrid">
+     </div>
+     <div class="empty" id="libraryEmpty">
+      No published resources found. The administrator can add items from the Admin Panel.
+     </div>
+    </div>
+   </section>
+   <section class="section" id="topicsSection">
+    <div class="container">
+     <div class="section-head">
+      <div>
+       <div class="eyebrow">
+        Browse by interest
+       </div>
+       <h2>
+        Explore Topics
+       </h2>
+       <p>
+        Choose a category to filter the Media Library.
+       </p>
+      </div>
+     </div>
+     <div class="topic-grid" id="topicGrid">
+     </div>
+     <div class="empty" id="topicsEmpty">
+      Topics will appear here when the administrator creates categories.
+     </div>
+    </div>
+   </section>
+   <section class="section" id="aboutSection">
+    <div class="container">
+     <div class="community">
+      <div>
+       <div class="eyebrow">
+        Open knowledge library
+       </div>
+       <h2>
+        Learn. Explore. Research responsibly.
+       </h2>
+       <p>
+        Public library resources are open to everyone. Verified member discussions remain available from individual resource pages.
+       </p>
+      </div>
+      <span class="pill">PUBLIC ACCESS</span>
+     </div>
+    </div>
+   </section>
+  </main>
+  <footer class="footer">
+   <div class="container footer-row">
+    <span>
+     ©
+     <span id="year">
+     </span>
+     CyberAlfa Media Hub. Built for responsible learning.
+    </span>
+    <div class="footer-links">
+     <a href="#home">
+      Home
+     </a>
+     <a href="#librarySection">
+      Library
+     </a>
+    </div>
+   </div>
+  </footer>
+  <script type="module">
+// ======================================================
+// index.html — inline Firebase configuration and page logic
+// ======================================================
+
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+import { getFirestore } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+import { collection, doc, getDoc, getDocs, query, where } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyCU1BX4MAuB4FHV8NIXj8fwmLAWi3NC5Zo",
+  authDomain: "mediahub-d01e8.firebaseapp.com",
+  projectId: "mediahub-d01e8",
+  storageBucket: "mediahub-d01e8.firebasestorage.app",
+  messagingSenderId: "876183009566",
+  appId: "1:876183009566:web:6b2f67040ce19c8f42710f",
+  measurementId: "G-7GMCX5B1WF"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+const $ = id => document.getElementById(id);
+const THEME_KEY = "cyberalfa-mediahub-theme";
+function applyTheme(theme) {
+  const selected = theme === "light" ? "light" : "dark";
+  document.documentElement.dataset.theme = selected;
+  const button = $("themeToggle");
+  if (button) button.textContent = selected === "dark" ? "☀ Light mode" : "☾ Dark mode";
+  try { localStorage.setItem(THEME_KEY, selected); } catch (_) {}
+}
+let savedTheme = "dark";
+try { savedTheme = localStorage.getItem(THEME_KEY) || "dark"; } catch (_) {}
+applyTheme(savedTheme);
+$("themeToggle")?.addEventListener("click", () => applyTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark"));
+
+let allMedia=[],categories=[],activeCategory="all";
+const escapeHTML=value=>String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function youtubeThumb(id){return id?`https://img.youtube.com/vi/${encodeURIComponent(id)}/hqdefault.jpg`:"";}
+function kindLabel(kind){return ({video:"Video",poc:"Research POC",article:"Tutorial / Article",image:"Image"})[kind]||"Resource";}
+function card(item){const thumb=item.thumbnailUrl||youtubeThumb(item.youtubeId);const category=categories.find(c=>c.id===item.categoryId)?.name||"General";const visual=thumb?`<img loading="lazy" src="${escapeHTML(thumb)}" alt="${escapeHTML(item.title)} thumbnail">`:`<span class="thumb-mark">${item.kind==="image"?"◎":item.kind==="poc"?"⌬":item.kind==="article"?"▤":"⌁"}</span>`;return `<article class="media-card"><a href="watch.html?id=${encodeURIComponent(item.id)}" aria-label="Open ${escapeHTML(item.title)}"><div class="media-thumb">${visual}<span class="pill thumb-pill">${escapeHTML(kindLabel(item.kind))}</span></div></a><div class="media-body"><div class="media-meta"><span>${escapeHTML(category)}</span>${item.featured?'<span class="pill">FEATURED</span>':''}</div><h3>${escapeHTML(item.title)}</h3><p>${escapeHTML((item.description||"").slice(0,150))}${(item.description||"").length>150?"…":""}</p><div class="media-foot"><span>${escapeHTML(item.kind||"resource").toUpperCase()}</span><a class="text-link" href="watch.html?id=${encodeURIComponent(item.id)}">Open resource ↗</a></div></div></article>`;}
+function renderCards(){const q=$("searchInput").value.trim().toLowerCase();const filtered=allMedia.filter(x=>(activeCategory==="all"||x.categoryId===activeCategory)&&(`${x.title||""} ${x.description||""} ${x.categoryId||""} ${x.kind||""}`).toLowerCase().includes(q));const featured=filtered.filter(x=>x.featured).slice(0,3);const others=filtered;$("featuredGrid").innerHTML=featured.map(card).join("");$("featuredEmpty").style.display=featured.length?"none":"block";$("mediaGrid").innerHTML=others.map(card).join("");$("libraryEmpty").style.display=others.length?"none":"block";$ ("statMedia").textContent=allMedia.length;$ ("statCategories").textContent=categories.filter(c=>c.active!==false).length;}
+function renderFilters(){const buttons=[`<button class="filter ${activeCategory==="all"?"active":""}" data-category="all" type="button">All</button>`,...categories.filter(c=>c.active!==false).map(c=>`<button class="filter ${activeCategory===c.id?"active":""}" data-category="${escapeHTML(c.id)}" type="button">${escapeHTML(c.name)}</button>`)];$("filters").innerHTML=buttons.join("");$("topicGrid").innerHTML=categories.filter(c=>c.active!==false).map(c=>`<button class="topic-card" type="button" data-topic="${escapeHTML(c.id)}"><span class="topic-icon">⌁</span><strong>${escapeHTML(c.name)}</strong><span>Browse ${escapeHTML(c.name)} resources</span></button>`).join("");$("topicsEmpty").style.display=categories.some(c=>c.active!==false)?"none":"block";}
+$("filters").addEventListener("click",e=>{const b=e.target.closest("button[data-category]");if(!b)return;activeCategory=b.dataset.category;renderFilters();renderCards();});
+$("topicGrid").addEventListener("click",e=>{const b=e.target.closest("button[data-topic]");if(!b)return;activeCategory=b.dataset.topic;renderFilters();renderCards();$("librarySection").scrollIntoView({behavior:"smooth"});});
+$("searchInput").addEventListener("input",renderCards);$("year").textContent=new Date().getFullYear();
+async function loadSiteSections(){try{const snap=await getDoc(doc(db,"settings","homepage"));if(!snap.exists())return;const settings=snap.data();if(settings.siteTitle){document.title=settings.siteTitle;const brand=document.querySelector(".brand span:last-child");if(brand)brand.childNodes[0].textContent=settings.siteTitle.toUpperCase()+" ";}if(settings.siteDescription){const hero=document.querySelector("#heroSection .hero-grid > div > p");if(hero)hero.textContent=settings.siteDescription;}if(/^#[0-9a-f]{6}$/i.test(settings.accentColor||""))document.documentElement.style.setProperty("--green",settings.accentColor);const defaults={hero:"heroSection",featured:"featuredSection",library:"librarySection",topics:"topicsSection",about:"aboutSection"};const sections=settings.sections||[];for(const section of sections){const el=$(defaults[section.id]);if(!el)continue;el.hidden=section.enabled===false;}const ordered=[...sections].sort((a,b)=>(a.order??99)-(b.order??99));for(const section of ordered){const el=$(defaults[section.id]);if(el)$("sectionsContainer").appendChild(el);}}catch(e){console.warn("Homepage settings could not be loaded",e);}}
+async function loadContent(){try{const [mediaSnap,catSnap]=await Promise.all([getDocs(query(collection(db,"media"),where("status","==","published"))),getDocs(query(collection(db,"categories"),where("active","==",true)))]);allMedia=mediaSnap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(a.order??999)-(b.order??999));categories=catSnap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(a.order??999)-(b.order??999));renderFilters();renderCards();}catch(error){console.error(error);$("libraryEmpty").style.display="block";$("libraryEmpty").textContent="Could not load the library. Check that Firestore Rules are published and the database is available.";}}
+await Promise.all([loadContent(),loadSiteSections()]);
+
+</script>
+ </body>
+</html>
+

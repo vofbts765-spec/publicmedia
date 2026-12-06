@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#070b13"><title>Member Access | CyberAlfa Media Hub</title>
+<style>
+:root{color-scheme:dark;--bg:#070b13;--panel:#0d1522;--panel2:#111d2c;--text:#edf5ff;--muted:#94a6bd;--line:rgba(164,190,225,.15);--cyan:#5be3df;--blue:#6194ff;--purple:#ad7aff;--green:#60e1a9;--red:#ff7b84;--shadow:0 22px 70px rgba(0,0,0,.32)}*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 8% 10%,rgba(31,100,132,.18),transparent 40%),radial-gradient(ellipse at 92% 88%,rgba(111,61,153,.14),transparent 38%),var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;display:grid;place-items:center;padding:22px}.auth-shell{width:min(960px,100%);display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:24px;overflow:hidden;background:rgba(10,16,27,.94);box-shadow:var(--shadow)}.intro{padding:clamp(28px,5vw,55px);background:linear-gradient(145deg,#101f30,#101527 70%,#17152a);display:flex;flex-direction:column;justify-content:space-between;gap:38px}.brand{font-weight:900;letter-spacing:.08em}.brand b{color:var(--cyan)}.intro h1{font-size:clamp(30px,4vw,46px);line-height:1.08;margin:0 0 14px}.intro p{color:#aebdd0;line-height:1.75;font-size:13px}.features{display:grid;gap:12px}.features div{padding:13px 14px;border:1px solid rgba(91,227,223,.16);border-radius:12px;background:rgba(5,15,25,.35);font-size:12px;color:#d0e0ec}.form-side{padding:clamp(26px,4.5vw,50px);display:flex;flex-direction:column;justify-content:center}.topline{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:28px}.theme-toggle,.secondary,.tab{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:10px;padding:9px 12px;font-weight:750;font-size:11px;cursor:pointer}.tabs{display:flex;gap:8px;margin-bottom:23px}.tab.active{background:linear-gradient(100deg,var(--cyan),#9a92ff);color:#06111d;border-color:transparent}h2{font-size:28px;margin:0 0 8px}.sub{font-size:12px;color:var(--muted);line-height:1.7;margin:0 0 22px}form{display:grid;gap:14px}.field{display:grid;gap:7px}.field label{font-size:11px;font-weight:800;color:#cbd9e8}.field input{width:100%;min-height:47px;border:1px solid var(--line);border-radius:11px;background:#08111e;color:var(--text);padding:0 13px;outline:none}.field input:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(91,227,223,.1)}.primary{border:0;border-radius:12px;min-height:48px;background:linear-gradient(100deg,var(--cyan),#8ab8ff 62%,#bd91ff);color:#07111c;font-size:11px;font-weight:950;letter-spacing:.08em;cursor:pointer}.form-message{min-height:24px;color:var(--muted);font-size:11px;line-height:1.6}.form-message.error{color:#ff9da4}.form-message.success{color:#8ce6bc}.link-row{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:4px}.link-row button,.link-row a{border:0;background:none;color:var(--cyan);font-size:11px;font-weight:800;cursor:pointer;text-decoration:none;padding:0}.back{display:inline-block;margin-top:23px;color:var(--muted);font-size:11px;text-decoration:none}.hidden{display:none!important}
+html[data-theme="light"]{color-scheme:light;--bg:#f2f7f4;--panel:#fff;--panel2:#edf4ef;--text:#17261e;--muted:#5d7065;--line:rgba(35,75,49,.17);--cyan:#147e78;--blue:#326fc2;--purple:#8055b8;--green:#347b25;--red:#b42332;--shadow:0 18px 50px rgba(30,65,43,.10)}html[data-theme="light"] body{background:#f2f7f4}html[data-theme="light"] .auth-shell{background:#fff}html[data-theme="light"] .intro{background:linear-gradient(145deg,#e5f0e8,#f4f8f4 70%,#e9edf8)}html[data-theme="light"] .intro p{color:#53685a}html[data-theme="light"] .features div{background:#f7fbf8;color:#284334;border-color:#d8e8dc}html[data-theme="light"] .field label{color:#33483a}html[data-theme="light"] .field input{background:#fff;color:#17261e;border-color:#ceddd2}
+@media(max-width:720px){.auth-shell{grid-template-columns:1fr}.intro{gap:20px;padding:25px}.features{grid-template-columns:1fr 1fr}.form-side{padding:25px}}@media(max-width:420px){body{padding:10px}.features{grid-template-columns:1fr}}
+</style></head>
+<body><main class="auth-shell"><section class="intro"><div class="brand">CYBERALFA <b>MEDIA HUB</b></div><div><p class="eyebrow">MEMBER ACCESS</p><h1>Join the <span style="color:var(--cyan)">knowledge</span> space.</h1><p>Create a member account to participate in discussions under tutorials, videos and research resources. Public media remains viewable without signing in.</p><div class="features"><div>01 · Verified email membership</div><div>02 · Your own comment history</div><div>03 · Moderated community discussions</div><div>04 · No public upload permissions</div></div></div><small style="color:var(--muted);font-size:10px">CyberAlfa Media Hub · Member Portal</small></section>
+<section class="form-side"><div class="topline"><span class="eyebrow">SECURE MEMBER ACCOUNT</span><button class="theme-toggle" id="themeToggle" type="button">☀ Light mode</button></div>
+<div id="authForms"><div class="tabs"><button class="tab active" id="loginTab" type="button">Sign in</button><button class="tab" id="registerTab" type="button">Create account</button></div>
+<div id="loginView"><h2>Welcome back</h2><p class="sub">Sign in to continue your conversations.</p><form id="loginForm"><div class="field"><label for="loginEmail">Email address</label><input id="loginEmail" type="email" autocomplete="username" required maxlength="254"></div><div class="field"><label for="loginPassword">Password</label><input id="loginPassword" type="password" autocomplete="current-password" required></div><button class="primary" id="loginButton" type="submit">SIGN IN</button><div class="link-row"><button id="forgotPassword" type="button">Forgot password?</button><a href="index.html">Back to public site</a></div></form></div>
+<div id="registerView" class="hidden"><h2>Create account</h2><p class="sub">Register as a normal member. Registration never grants administrator permissions.</p><form id="registerForm"><div class="field"><label for="registerName">Display name</label><input id="registerName" required maxlength="50" autocomplete="name"></div><div class="field"><label for="registerEmail">Email address</label><input id="registerEmail" type="email" required maxlength="254" autocomplete="email"></div><div class="field"><label for="registerPassword">Password</label><input id="registerPassword" type="password" required minlength="8" autocomplete="new-password"></div><div class="field"><label for="registerPassword2">Confirm password</label><input id="registerPassword2" type="password" required minlength="8" autocomplete="new-password"></div><button class="primary" id="registerButton" type="submit">CREATE MEMBER ACCOUNT</button></form></div>
+</div>
+<div id="verifyView" class="hidden"><h2>Verify your email</h2><p class="sub">We sent a verification link to your email. Verify it, then return here and continue.</p><button class="primary" id="resendVerify" type="button">RESEND VERIFICATION EMAIL</button><button class="secondary" style="margin-top:10px;width:100%" id="checkVerify" type="button">I HAVE VERIFIED — CHECK AGAIN</button><button class="secondary" style="margin-top:10px;width:100%" id="verifyLogout" type="button">SIGN OUT</button></div>
+<div class="form-message" id="authMessage" role="status" aria-live="polite"></div><a class="back" href="index.html">← Return to CyberAlfa Media Hub</a></section></main>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, sendEmailVerification, sendPasswordResetEmail, signOut, onAuthStateChanged, updateProfile } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+import { getFirestore, doc, getDoc, setDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+const firebaseConfig = {
+  apiKey: "AIzaSyCU1BX4MAuB4FHV8NIXj8fwmLAWi3NC5Zo",
+  authDomain: "mediahub-d01e8.firebaseapp.com",
+  projectId: "mediahub-d01e8",
+  storageBucket: "mediahub-d01e8.firebasestorage.app",
+  messagingSenderId: "876183009566",
+  appId: "1:876183009566:web:6b2f67040ce19c8f42710f",
+  measurementId: "G-7GMCX5B1WF"
+};
+const ADMIN_UID = "3xQYchNcQEVx8USffLaVAzcn8N72";
+const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
+const $=id=>document.getElementById(id);
+const msg=(text,type="")=>{$("authMessage").textContent=text;$("authMessage").className=`form-message ${type}`.trim();};
+const THEME_KEY="cyberalfa-mediahub-theme";
+function setTheme(theme){const t=theme==="light"?"light":"dark";document.documentElement.dataset.theme=t;$ ("themeToggle").textContent=t==="dark"?"☀ Light mode":"☾ Dark mode";try{localStorage.setItem(THEME_KEY,t)}catch{}}
+let initialTheme="dark";try{initialTheme=localStorage.getItem(THEME_KEY)||"dark"}catch{}setTheme(initialTheme);
+$("themeToggle").addEventListener("click",()=>setTheme(document.documentElement.dataset.theme==="dark"?"light":"dark"));
+function getReturnUrl(){const raw=new URLSearchParams(location.search).get("next")||"index.html";if(/^watch\.html(\?.*)?$/.test(raw)||raw==="index.html")return raw;return "index.html";}
+function setMode(mode){$("loginView").classList.toggle("hidden",mode!=="login");$("registerView").classList.toggle("hidden",mode!=="register");$("loginTab").classList.toggle("active",mode==="login");$("registerTab").classList.toggle("active",mode==="register");}
+$("loginTab").addEventListener("click",()=>setMode("login"));$("registerTab").addEventListener("click",()=>setMode("register"));
+function showVerify(){ $("authForms").classList.add("hidden");$("verifyView").classList.remove("hidden"); }
+async function ensureProfile(user,name=""){
+  const ref=doc(db,"users",user.uid),snap=await getDoc(ref);
+  if(!snap.exists()) await setDoc(ref,{uid:user.uid,email:user.email||"",displayName:name||user.displayName||"Member",status:"active",createdAt:serverTimestamp(),updatedAt:serverTimestamp()});
+}
+$("registerForm").addEventListener("submit",async e=>{
+ e.preventDefault();const name=$("registerName").value.trim(),email=$("registerEmail").value.trim(),p1=$("registerPassword").value,p2=$("registerPassword2").value;
+ if(p1!==p2){msg("Passwords do not match.","error");return;}if(p1.length<8){msg("Use at least 8 characters for the password.","error");return;}
+ const button=$("registerButton");button.disabled=true;msg("Creating your member account…");
+ try{const cred=await createUserWithEmailAndPassword(auth,email,p1);await updateProfile(cred.user,{displayName:name});await ensureProfile(cred.user,name);await sendEmailVerification(cred.user);showVerify();msg("Account created. Verify your email before commenting.","success");}
+ catch(err){console.error(err);msg(err.code==="auth/email-already-in-use"?"This email already has an account. Please sign in.":`Registration failed: ${err.message}`,"error");}
+ finally{button.disabled=false;}
+});
+$("loginForm").addEventListener("submit",async e=>{
+ e.preventDefault();const button=$("loginButton");button.disabled=true;msg("Signing in…");
+ try{const cred=await signInWithEmailAndPassword(auth,$("loginEmail").value.trim(),$("loginPassword").value);await cred.user.reload();const user=auth.currentUser;
+  if(user.uid===ADMIN_UID){location.replace("admin.html");return;}
+  await ensureProfile(user);
+  if(!user.emailVerified){showVerify();msg("Please verify your email before commenting.","error");return;}
+  await user.getIdToken(true);location.replace(getReturnUrl());
+ }catch(err){console.error(err);msg(err.code==="auth/invalid-credential"?"Email or password is incorrect.":`Sign-in failed: ${err.message}`,"error");}
+ finally{button.disabled=false;}
+});
+$("forgotPassword").addEventListener("click",async()=>{const email=$("loginEmail").value.trim();if(!email){msg("Enter your email address first.","error");return;}try{await sendPasswordResetEmail(auth,email);msg("If the account exists, a password reset email has been sent.","success");}catch(err){msg(`Password reset failed: ${err.message}`,"error");}});
+$("resendVerify").addEventListener("click",async()=>{try{if(!auth.currentUser)throw new Error("Sign in again first.");await sendEmailVerification(auth.currentUser);msg("Verification email sent.","success");}catch(err){msg(err.message,"error");}});
+$("checkVerify").addEventListener("click",async()=>{try{const user=auth.currentUser;if(!user)throw new Error("Sign in again to continue.");await user.reload();const fresh=auth.currentUser;if(!fresh.emailVerified){msg("Email is not verified yet. Open the link in your inbox.","error");return;}await fresh.getIdToken(true);if(fresh.uid===ADMIN_UID){location.replace("admin.html");return;}await ensureProfile(fresh);location.replace(getReturnUrl());}catch(err){msg(err.message,"error");}});
+$("verifyLogout").addEventListener("click",async()=>{await signOut(auth);$("verifyView").classList.add("hidden");$("authForms").classList.remove("hidden");setMode("login");msg("Signed out.","success");});
+onAuthStateChanged(auth,user=>{if(user){user.reload().catch(()=>{});if(user.uid===ADMIN_UID&&user.emailVerified)location.replace("admin.html");}});
+</script></body></html>
