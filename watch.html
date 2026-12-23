@@ -184,6 +184,61 @@ html[data-theme="light"] .media-reaction-btn.selected.dislike{color:#a13d4b;back
   .watch-account-wrap *, .theme-toggle { transition: none !important; }
 }
 </style>
+<style>
+
+/* Responsive media sizing: preserve the complete frame on desktop and mobile. */
+.player {
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  margin-inline: auto;
+  aspect-ratio: 16 / 9;
+}
+.player > iframe,
+.player > video,
+.player > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  max-width: none;
+  max-height: none;
+  border: 0;
+  object-fit: contain;
+  object-position: center center;
+}
+/* The iframe's own aspect ratio must not override the fitted player box. */
+.player > iframe { aspect-ratio: auto !important; }
+.player.is-document {
+  width: 100% !important;
+  max-width: 100%;
+  min-height: 0;
+  height: auto;
+  aspect-ratio: auto;
+  overflow: hidden;
+}
+.player.is-document .pdf-viewer-wrap { min-height: 0; }
+.player.is-document .pdf-frame {
+  width: 100%;
+  height: min(76svh, 820px);
+  min-height: 360px;
+}
+@media (max-height: 620px) and (min-width: 561px) {
+  .player.is-document .pdf-frame {
+    height: 66svh;
+    min-height: 260px;
+  }
+}
+@media (max-width: 560px) {
+  .player { border-radius: 13px; }
+  .player.is-document .pdf-frame {
+    height: 72svh;
+    min-height: 280px;
+  }
+}
+
+</style>
 </head><body>
 <header class="topbar"><div class="container nav"><a class="brand" href="index.html">CYBERALFA <span>MEDIA HUB</span></a><div class="nav-actions"><a class="btn" href="index.html">← Library</a><a class="btn" id="watchAuthLink" href="auth.html">Sign in / Create account</a><span class="watch-account-wrap" id="watchAccountWrap" hidden aria-live="polite"><span class="watch-account-chip"><span id="watchAccountName">Member</span><span class="admin-badge" id="watchAdminBadge" hidden>ADMIN</span></span><button class="btn watch-logout" id="watchLogoutButton" type="button">Log out</button></span><button class="theme-toggle" id="themeToggle" type="button">☀ Light mode</button></div></div></header>
 <main class="container main"><div class="crumb" id="resourceKind">MEDIA RESOURCE</div><h1 class="title" id="resourceTitle">Loading resource…</h1><div class="meta" id="resourceMeta"></div><div class="player" id="resourcePlayer"><span class="message">Loading resource…</span></div><section class="engagement-bar" aria-label="Resource engagement"><div class="view-stat"><strong id="mediaViewCount">0</strong><span>Views</span><small>One view per verified member account</small></div><div class="media-reactions"><button class="reaction-btn media-reaction-btn like" id="mediaLikeButton" type="button" aria-pressed="false"><span class="reaction-icon">↑</span><span class="reaction-label">Like</span><span class="reaction-count" id="mediaLikeCount">0</span></button><button class="reaction-btn media-reaction-btn dislike" id="mediaDislikeButton" type="button" aria-pressed="false"><span class="reaction-icon">↓</span><span class="reaction-label">Dislike</span><span class="reaction-count" id="mediaDislikeCount">0</span></button></div><div class="message media-reaction-message" id="mediaEngagementMessage" role="status" aria-live="polite">Sign in with a verified member account to react to this resource.</div></section><div class="content-layout"><section><h2>About this resource</h2><p class="description" id="resourceDescription"></p><section class="comment-section"><div class="comment-head"><div><h2>Community comments</h2><p>Verified, active members can comment and react. Keep discussions respectful.</p></div><div class="comment-tools"><label class="sort-label" for="commentSort">Sort</label><select id="commentSort" class="comment-sort"><option value="newest">Newest</option><option value="popular">Most liked</option><option value="oldest">Oldest</option></select><span class="message" id="commentCount"></span></div></div><div id="commentAccess"></div><div class="message" id="commentFeedback" role="status" aria-live="polite"></div><div id="commentsList"><div class="empty">Loading comments…</div></div><div class="load-more-wrap"><button class="btn load-more-btn hidden" id="loadMoreComments" type="button">Load more comments</button></div></section></section><aside class="side-card"><h3>Responsible learning</h3><p>Use this resource for lawful learning and authorized research. Respect platform policies and the rights of content owners.</p><a class="btn" href="index.html#librarySection">Explore more resources</a></aside></div></main><footer class="footer"><div class="container">© <span id="year"></span> CyberAlfa Media Hub</div></footer>
@@ -562,6 +617,46 @@ function makeFrame(src, title, className = "") {
   return frame;
 }
 
+
+let activePlayerAspectRatio = 16 / 9;
+
+function fitResourcePlayer(aspectRatio = activePlayerAspectRatio) {
+  const host = $("resourcePlayer");
+  if (!host || host.classList.contains("is-document")) return;
+
+  const requestedRatio = Number(aspectRatio);
+  const ratio = Number.isFinite(requestedRatio) && requestedRatio > 0.25 && requestedRatio < 4
+    ? requestedRatio
+    : (16 / 9);
+  activePlayerAspectRatio = ratio;
+
+  const availableWidth = host.parentElement?.clientWidth || window.innerWidth || 360;
+  const viewportHeight = window.visualViewport?.height || window.innerHeight || 700;
+  // Fit the player into the viewport space that remains below the page title
+  // and metadata. The width is reduced by the same ratio, so the frame never
+  // gets vertically squeezed on short laptop screens. Portrait videos can use
+  // a taller, narrower frame based on their own intrinsic dimensions.
+  const playerTop = Math.max(12, host.getBoundingClientRect().top);
+  const bottomSafety = Math.max(16, viewportHeight * 0.04);
+  const remainingViewportHeight = Math.max(180, viewportHeight - playerTop - bottomSafety);
+  const maxPlayerHeight = Math.max(180, Math.min(viewportHeight * 0.72, remainingViewportHeight, 720));
+  const fittedWidth = Math.max(1, Math.min(availableWidth, maxPlayerHeight * ratio));
+
+  host.style.width = `${Math.floor(fittedWidth)}px`;
+  host.style.aspectRatio = String(ratio);
+}
+
+function appendPlayerElement(host, element, aspectRatio = 16 / 9) {
+  host.appendChild(element);
+  fitResourcePlayer(aspectRatio);
+  return element;
+}
+
+window.addEventListener("resize", () => fitResourcePlayer(activePlayerAspectRatio), { passive: true });
+window.addEventListener("orientationchange", () => {
+  requestAnimationFrame(() => fitResourcePlayer(activePlayerAspectRatio));
+}, { passive: true });
+
 function addExternalResourceCard(host, url, title, label = "Open resource") {
   const card = el("div", "resource-preview");
   card.append(
@@ -573,13 +668,15 @@ function addExternalResourceCard(host, url, title, label = "Open resource") {
   link.target = "_blank";
   link.rel = "noopener noreferrer";
   card.appendChild(link);
-  host.appendChild(card);
+  appendPlayerElement(host, card, 16 / 9);
 }
 
 function renderResourcePlayer(item) {
   const host = $("resourcePlayer");
   host.replaceChildren();
   host.classList.remove("is-document");
+  host.style.removeProperty("width");
+  host.style.removeProperty("aspect-ratio");
 
   const kind = String(item.kind || "resource").toLowerCase();
   const videoUrl = safeHttpsUrl(item.videoUrl || (["video", "poc"].includes(kind) ? item.resourceUrl : "") || "");
@@ -588,7 +685,7 @@ function renderResourcePlayer(item) {
 
   if (kind === "video" || (kind === "poc" && (videoUrl || youtubeId))) {
     if (youtubeId) {
-      host.appendChild(makeFrame(`https://www.youtube-nocookie.com/embed/${youtubeId}`, item.title || "YouTube video"));
+      appendPlayerElement(host, makeFrame(`https://www.youtube-nocookie.com/embed/${youtubeId}`, item.title || "YouTube video"), 16 / 9);
       return;
     }
     try {
@@ -596,7 +693,7 @@ function renderResourcePlayer(item) {
       if (/(^|\.)vimeo\.com$/.test(url.hostname)) {
         const id = url.pathname.match(/\/(?:video\/)?(\d+)/)?.[1] || "";
         if (id) {
-          host.appendChild(makeFrame(`https://player.vimeo.com/video/${id}`, item.title || "Vimeo video"));
+          appendPlayerElement(host, makeFrame(`https://player.vimeo.com/video/${id}`, item.title || "Vimeo video"), 16 / 9);
           return;
         }
       }
@@ -605,7 +702,7 @@ function renderResourcePlayer(item) {
           ? url.pathname.split("/").filter(Boolean)[0]
           : url.pathname.match(/\/video\/([A-Za-z0-9]+)/)?.[1];
         if (id) {
-          host.appendChild(makeFrame(`https://www.dailymotion.com/embed/video/${id}`, item.title || "Dailymotion video"));
+          appendPlayerElement(host, makeFrame(`https://www.dailymotion.com/embed/video/${id}`, item.title || "Dailymotion video"), 16 / 9);
           return;
         }
       }
@@ -616,17 +713,25 @@ function renderResourcePlayer(item) {
         video.playsInline = true;
         video.preload = "metadata";
         video.setAttribute("aria-label", item.title || "Video");
+        video.addEventListener("loadedmetadata", () => {
+          const intrinsicRatio = video.videoWidth / video.videoHeight;
+          if (Number.isFinite(intrinsicRatio) && intrinsicRatio > 0) fitResourcePlayer(intrinsicRatio);
+        }, { once: true });
         host.appendChild(video);
+        fitResourcePlayer(16 / 9);
+        if (video.readyState >= 1 && video.videoHeight > 0) {
+          fitResourcePlayer(video.videoWidth / video.videoHeight);
+        }
         return;
       }
       const drivePreview = googleDrivePreview(url.href);
       if (drivePreview) {
-        host.appendChild(makeFrame(drivePreview, item.title || "Google Drive video"));
+        appendPlayerElement(host, makeFrame(drivePreview, item.title || "Google Drive video"), 16 / 9);
         return;
       }
       const dropboxUrl = dropboxPreview(url.href);
       if (dropboxUrl) {
-        host.appendChild(makeFrame(dropboxUrl, item.title || "Dropbox video"));
+        appendPlayerElement(host, makeFrame(dropboxUrl, item.title || "Dropbox video"), 16 / 9);
         return;
       }
       addExternalResourceCard(host, url.href, item.title || "Video", "Watch on source website");
@@ -664,7 +769,14 @@ function renderResourcePlayer(item) {
       image.alt = item.title || "Media image";
       image.loading = "lazy";
       image.decoding = "async";
-      host.appendChild(image);
+      image.addEventListener("load", () => {
+        const intrinsicRatio = image.naturalWidth / image.naturalHeight;
+        if (Number.isFinite(intrinsicRatio) && intrinsicRatio > 0) fitResourcePlayer(intrinsicRatio);
+      }, { once: true });
+      appendPlayerElement(host, image, 16 / 9);
+      if (image.complete && image.naturalHeight > 0) {
+        fitResourcePlayer(image.naturalWidth / image.naturalHeight);
+      }
     } else {
       host.textContent = "No valid public image URL is available.";
     }
